@@ -1,0 +1,125 @@
+.section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  scroll-margin-top: 72px;
+}
+.section * {
+  box-sizing: border-box;
+}
+.head {
+  max-width: 620px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.head span {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid var(--s-line, #2a2a2a);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--s-muted, #a3a3a3);
+}
+.section h2 {
+  margin: 18px 0 12px;
+  font-size: clamp(28px, 4.5vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.head p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--s-muted, #a3a3a3);
+}
+
+.section .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.section .card {
+  display: block;
+  margin: 0;
+  padding: 28px;
+  border: 1px solid var(--s-line, #222);
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgb(127 127 127 / 0.1),
+    rgb(127 127 127 / 0.03)
+  );
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.section .card:hover {
+  border-color: var(--s-muted, #666);
+  transform: translateY(-3px);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--s-text, #fff);
+  color: var(--s-bg, #000);
+}
+.step {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--s-muted, #a3a3a3);
+}
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--s-muted, #a3a3a3);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 18px;
+    scroll-margin-top: 64px;
+  }
+  .head {
+    margin-bottom: 28px;
+  }
+  .section .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .section .card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .top {
+    margin-bottom: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section .card {
+    transition: none;
+  }
+  .section .card:hover {
+    transform: none;
+  }
+}

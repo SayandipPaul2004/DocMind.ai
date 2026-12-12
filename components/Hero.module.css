@@ -1,0 +1,93 @@
+.hero {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: min(720px, calc(100svh - 72px));
+  padding: 64px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.hero h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(36px, 7vw, 84px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hero h1 span {
+  display: block;
+  color: var(--s-muted, #a3a3a3);
+}
+.hero p {
+  max-width: 600px;
+  margin: 24px 0 0;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.65;
+  color: var(--s-muted, #a3a3a3);
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+.primary,
+.secondary {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1px solid var(--s-text, #fff);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    opacity 0.15s,
+    border-color 0.15s;
+}
+.hero .primary {
+  background: var(--s-text, #fff);
+  color: var(--s-bg, #000);
+}
+.primary:hover {
+  opacity: 0.85;
+}
+.hero .secondary {
+  border-color: var(--s-line, #333);
+  color: var(--s-text, #fff);
+}
+.hero .secondary:hover {
+  border-color: var(--s-text, #fff);
+}
+.hero small {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--s-muted, #a3a3a3);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: calc(100svh - 64px);
+    padding: 40px 18px;
+  }
+  .actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 28px;
+  }
+  .primary,
+  .secondary {
+    width: 100%;
+  }
+}

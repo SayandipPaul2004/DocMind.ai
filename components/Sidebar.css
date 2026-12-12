@@ -1,0 +1,167 @@
+/* "html" prefix makes these win over the older rules in globals.css */
+html {
+  --s-bg: #000;
+  --s-hover: #1a1a1a;
+  --s-line: #262626;
+  --s-text: #fff;
+  --s-muted: #a3a3a3;
+}
+html[data-theme="light"] {
+  --s-bg: #fafafa;
+  --s-hover: #ececec;
+  --s-line: #e5e5e5;
+  --s-text: #0a0a0a;
+  --s-muted: #5f5f5f;
+  color-scheme: light;
+}
+html[data-theme="light"] body {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+html .sidebar,
+html .app-topbar {
+  background: var(--s-bg);
+  color: var(--s-text);
+  border-color: var(--s-line);
+}
+html .sidebar {
+  display: flex;
+  flex-direction: column;
+}
+html .side-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 12px;
+}
+html .side-body .side-nav,
+html .side-body .side-docs {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 2px;
+  margin: 0;
+}
+html .side-body .side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  min-height: 42px;
+  width: auto;
+  border: 0;
+  background: transparent;
+  color: var(--s-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+html .side-body .side-link:hover {
+  background: var(--s-hover);
+  color: var(--s-text);
+}
+html .side-body .side-link.active {
+  background: var(--s-text);
+  color: var(--s-bg);
+}
+html .side-label,
+html .side-user span {
+  color: var(--s-muted);
+}
+html .side-foot {
+  margin-top: auto;
+  border-color: var(--s-line);
+}
+html .sidebar .logo,
+html .app-topbar .logo,
+html .side-user p,
+html .sidebar .icon-btn,
+html .app-topbar .icon-btn {
+  color: var(--s-text);
+}
+html .logo-mark,
+html .side-foot .avatar {
+  background: var(--s-text);
+  color: var(--s-bg);
+}
+
+@media (max-width: 768px) {
+  html .app-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 12px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid var(--s-line);
+  }
+  html .app-topbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  html .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(300px, 85vw);
+    height: 100dvh;
+    z-index: 50;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.2s,
+      visibility 0.2s;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  html .sidebar.open {
+    transform: none;
+    visibility: visible;
+  }
+  html .side-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgb(0 0 0 / 0.6);
+  }
+  html .side-close {
+    display: grid;
+  }
+}
+@media (min-width: 769px) {
+  html .app-topbar,
+  html .side-close,
+  html .side-backdrop {
+    display: none;
+  }
+}
+
+/* hide the scrollbar, keep scrolling */
+html .side-body {
+  scrollbar-width: none;
+}
+html .side-body::-webkit-scrollbar {
+  display: none;
+}
+
+/* tighter rows so everything fits on shorter screens */
+@media (max-height: 850px) {
+  html .side-body {
+    gap: 10px;
+  }
+  html .side-body .side-link {
+    min-height: 34px;
+    padding-block: 6px;
+  }
+  html .side-body .side-label {
+    margin-block: 4px;
+  }
+}

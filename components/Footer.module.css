@@ -1,0 +1,114 @@
+.footer {
+  width: 100%;
+  background: var(--s-bg, #000);
+  color: var(--s-text, #fff);
+  border-top: 1px solid var(--s-line, #222);
+}
+.footer * {
+  box-sizing: border-box;
+}
+.inner,
+.bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.inner {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 32px;
+  padding-top: 64px;
+  padding-bottom: 48px;
+}
+.footer a {
+  text-decoration: none;
+}
+.footer .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: inherit;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--s-text, #fff);
+  color: var(--s-bg, #000);
+  font-size: 14px;
+  font-weight: 800;
+}
+.brand p {
+  max-width: 280px;
+  margin: 16px 0 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--s-muted, #a3a3a3);
+}
+.footer .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--s-text, #fff);
+  color: var(--s-bg, #000);
+  font-size: 14px;
+  font-weight: 600;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.col h4 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.footer .col a {
+  padding: 6px 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--s-muted, #a3a3a3);
+  transition: color 0.15s;
+}
+.footer .col a:hover {
+  color: var(--s-text, #fff);
+}
+.bottom {
+  padding-top: 22px;
+  padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--s-line, #222);
+  font-size: 13px;
+  color: var(--s-muted, #a3a3a3);
+}
+
+@media (max-width: 768px) {
+  .inner {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 12px;
+    padding: 44px 18px 32px;
+  }
+  .brand {
+    grid-column: 1 / -1;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--s-line, #222);
+  }
+  .footer .cta {
+    display: flex;
+    width: 100%;
+  }
+  .bottom {
+    padding-left: 18px;
+    padding-right: 18px;
+    text-align: center;
+  }
+}
