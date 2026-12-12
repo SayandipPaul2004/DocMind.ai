@@ -13,7 +13,7 @@ export default function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: { preventDefault: () => void }) {
     e.preventDefault();
     setError("");
 
@@ -38,7 +38,9 @@ export default function LoginForm() {
       await new Promise((r) => setTimeout(r, 600)); // placeholder, not real authentication
       router.push("/upload");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not log in. Try again.");
+      setError(
+        err instanceof Error ? err.message : "Could not log in. Try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -54,7 +56,9 @@ export default function LoginForm() {
 
         <div className={styles.formWrap}>
           <h1 className={styles.title}>Welcome back</h1>
-          <p className={styles.sub}>Log in to ask questions about your documents.</p>
+          <p className={styles.sub}>
+            Log in to ask questions about your documents.
+          </p>
 
           <form onSubmit={handleSubmit} noValidate>
             <div className={styles.field}>
@@ -100,7 +104,11 @@ export default function LoginForm() {
               {error}
             </p>
 
-            <button type="submit" className={`btn btn-solid btn-lg ${styles.submit}`} disabled={loading}>
+            <button
+              type="submit"
+              className={`btn btn-solid btn-lg ${styles.submit}`}
+              disabled={loading}
+            >
               {loading ? "Logging in..." : "Log in"}
             </button>
           </form>
@@ -113,7 +121,9 @@ export default function LoginForm() {
 
       <aside className={styles.side} aria-hidden="true">
         <div className={styles.sideInner}>
-          <p className={styles.sideText}>Every answer shows the page it came from.</p>
+          <p className={styles.sideText}>
+            Every answer shows the page it came from.
+          </p>
           <div className={styles.sideCard}>
             <p>Notice period for employees after probation is 30 days.</p>
             <span>Page 8, Termination clause</span>
